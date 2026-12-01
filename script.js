@@ -342,7 +342,46 @@ const OUT = [
   { cat: "Software", fin: "Sim", h: 0.5, ana: "Leonardo" },
   { cat: "MS365", fin: "Sim", h: 0.5, ana: "Guilherme Melo" },
   { cat: "MS365", fin: "Sim", h: 0.5, ana: "Hamilton" },
+];
+
+// ════════════════════════════════════════════════════
+// DADOS COMPLETOS — NOVEMBRO
+// ════════════════════════════════════════════════════
+const NOV = [
+  { cat: "Vivo", fin: "Sim", h: 0.5, ana: "Pedro" },
+  { cat: "Internet", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Internet", fin: "Sim", h: 0.5, ana: "Leonardo" },
+  { cat: "Internet", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 2, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 1, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 2, ana: "Hamilton" },
+  { cat: "Internet", fin: "Sim", h: 1.5, ana: "Hamilton" },
+  { cat: "Internet", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Internet", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Antivírus", fin: "Sim", h: 0.5, ana: "Leonardo" },
+  { cat: "MS365", fin: "Sim", h: 0.5, ana: "Leonardo" },
+  { cat: "MS365", fin: "Sim", h: 1, ana: "Pedro" },
+  { cat: "Internet", fin: "Sim", h: 2, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 1, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 1, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 1, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 1.5, ana: "Hamilton" },
+  { cat: "Hardware", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Hardware", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Segurança", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 0.5, ana: "Hamilton" },
+  { cat: "Gestão", fin: "Sim", h: 4, ana: "Leonardo" },
+  { cat: "Sistema", fin: "Sim", h: 1, ana: "Hamilton" },
+  { cat: "Segurança", fin: "Sim", h: 0.5, ana: "Hamilton" },
   { cat: "Segurança", fin: "Sim", h: 1, ana: "Hamilton" },
+  { cat: "MS365", fin: "Sim", h: 0.5, ana: "Luiz Pelais" },
+  { cat: "Sistema", fin: "Sim", h: 2, ana: "Hamilton" },
+  { cat: "Segurança", fin: "Sim", h: 2, ana: "Hamilton" },
+  { cat: "Gestão", fin: "Sim", h: 1.5, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 1.5, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 1, ana: "Hamilton" },
+  { cat: "Sistema", fin: "Sim", h: 0.5, ana: "Hamilton" },
 ];
 
 // ════════════════════════════════════════════════════
@@ -394,8 +433,10 @@ const jT = JAN.length,
   julT = JUL.length,
   agoT = AGO.length,
   setT = SET.length,
-  outT = OUT.length;
-const total = jT + fT + mT + aT + maT + junT + julT + agoT + setT + outT;
+  outT = OUT.length,
+  novT = NOV.length;
+const total =
+  jT + fT + mT + aT + maT + junT + julT + agoT + setT + outT + novT;
 
 const jFin = countFin(JAN, "SIM"),
   fFin = countFin(FEV, "SIM"),
@@ -406,7 +447,8 @@ const jFin = countFin(JAN, "SIM"),
   julFin = countFin(JUL, "SIM"),
   agoFin = countFin(AGO, "SIM"),
   setFin = countFin(SET, "SIM"),
-  outFin = countFin(OUT, "SIM");
+  outFin = countFin(OUT, "SIM"),
+  novFin = countFin(NOV, "SIM");
 
 const jNF = countFin(JAN, "NÃO"),
   fNF = countFin(FEV, "NÃO"),
@@ -417,10 +459,21 @@ const jNF = countFin(JAN, "NÃO"),
   julNF = countFin(JUL, "NÃO"),
   agoNF = countFin(AGO, "NÃO"),
   setNF = countFin(SET, "NÃO"),
-  outNF = countFin(OUT, "NÃO");
+  outNF = countFin(OUT, "NÃO"),
+  novNF = countFin(NOV, "NÃO");
 
 const totalFin =
-  jFin + fFin + mFin + aFin + maFin + junFin + julFin + agoFin + setFin + outFin;
+  jFin +
+  fFin +
+  mFin +
+  aFin +
+  maFin +
+  junFin +
+  julFin +
+  agoFin +
+  setFin +
+  outFin +
+  novFin;
 const taxa = total > 0 ? Math.round((totalFin / total) * 100) : 0;
 
 const jH = sumH(JAN),
@@ -432,9 +485,10 @@ const jH = sumH(JAN),
   julH = sumH(JUL),
   agoH = sumH(AGO),
   setH = sumH(SET),
-  outH = sumH(OUT);
+  outH = sumH(OUT),
+  novH = sumH(NOV);
 const totalH = +(
-  jH + fH + mH + aH + maH + junH + julH + agoH + setH + outH
+  jH + fH + mH + aH + maH + junH + julH + agoH + setH + outH + novH
 ).toFixed(1);
 
 const jCM = catMap(JAN),
@@ -446,7 +500,8 @@ const jCM = catMap(JAN),
   julCM = catMap(JUL),
   agoCM = catMap(AGO),
   setCM = catMap(SET),
-  outCM = catMap(OUT);
+  outCM = catMap(OUT),
+  novCM = catMap(NOV);
 const allCM = catMap([
   ...JAN,
   ...FEV,
@@ -458,6 +513,7 @@ const allCM = catMap([
   ...AGO,
   ...SET,
   ...OUT,
+  ...NOV,
 ]);
 
 const jAM = anaMap(JAN),
@@ -469,7 +525,8 @@ const jAM = anaMap(JAN),
   julAM = anaMap(JUL),
   agoAM = anaMap(AGO),
   setAM = anaMap(SET),
-  outAM = anaMap(OUT);
+  outAM = anaMap(OUT),
+  novAM = anaMap(NOV);
 const allAM = anaMap([
   ...JAN,
   ...FEV,
@@ -481,6 +538,7 @@ const allAM = anaMap([
   ...AGO,
   ...SET,
   ...OUT,
+  ...NOV,
 ]);
 
 const top10 = topN(allCM, 10);
@@ -497,6 +555,7 @@ const meses = [
   { n: "Agosto", v: agoT },
   { n: "Setembro", v: setT },
   { n: "Outubro", v: outT },
+  { n: "Novembro", v: novT },
 ];
 const topMes = [...meses].sort((a, b) => b.v - a.v)[0];
 
@@ -585,6 +644,13 @@ document.getElementById("kCatSub").textContent = top10[0][1] + " ocorrências";
   ["out5", topKey(outAM)],
   ["out6", topKey(outCM)],
   ["out7", "17 dias"],
+  ["nov1", novT],
+  ["nov2", novFin],
+  ["nov3", novNF],
+  ["nov4", novH + "h"],
+  ["nov5", topKey(novAM)],
+  ["nov6", topKey(novCM)],
+  ["nov7", "20 dias"],
 ].forEach(([id, val]) => {
   const el = document.getElementById(id);
   if (el) el.textContent = val;
@@ -608,6 +674,7 @@ const julC = "#e67e22";
 const agoC = "#c0392b";
 const setC = "#16a085";
 const outC = "#d4a017";
+const novC = "#e84393";
 
 // ─── VOLUME POR MÊS ──────────────────────────────
 new Chart(document.getElementById("cVolume"), {
@@ -624,11 +691,12 @@ new Chart(document.getElementById("cVolume"), {
       "Agosto",
       "Setembro",
       "Outubro",
+      "Novembro",
     ],
     datasets: [
       {
         label: "Chamados",
-        data: [jT, fT, mT, aT, maT, junT, julT, agoT, setT, outT],
+        data: [jT, fT, mT, aT, maT, junT, julT, agoT, setT, outT, novT],
         backgroundColor: [
           janC,
           fevC,
@@ -640,6 +708,7 @@ new Chart(document.getElementById("cVolume"), {
           agoC,
           setC,
           outC,
+          novC,
         ],
         borderRadius: 8,
         borderSkipped: false,
@@ -672,11 +741,12 @@ new Chart(document.getElementById("cHoras"), {
       "Agosto",
       "Setembro",
       "Outubro",
+      "Novembro",
     ],
     datasets: [
       {
         label: "Horas",
-        data: [jH, fH, mH, aH, maH, junH, julH, agoH, setH, outH],
+        data: [jH, fH, mH, aH, maH, junH, julH, agoH, setH, outH, novH],
         backgroundColor: [
           "rgba(0,51,102,.85)",
           "rgba(0,80,158,.85)",
@@ -688,6 +758,7 @@ new Chart(document.getElementById("cHoras"), {
           "rgba(192,57,43,.85)",
           "rgba(22,160,133,.85)",
           "rgba(212,160,23,.85)",
+          "rgba(232,67,147,.85)",
         ],
         borderRadius: 8,
         borderSkipped: false,
@@ -747,7 +818,19 @@ new Chart(document.getElementById("cCats"), {
 // ─── ANALISTAS — BARRAS CUSTOMIZADAS ─────────────
 const anaDiv = document.getElementById("anaDiv");
 const anaMax = Math.max(...Object.values(allAM));
-const anaColors = [janC, fevC, marC, abrC, maiC, junC, julC, agoC, setC, outC];
+const anaColors = [
+  janC,
+  fevC,
+  marC,
+  abrC,
+  maiC,
+  junC,
+  julC,
+  agoC,
+  setC,
+  outC,
+  novC,
+];
 let anaIdx = 0;
 
 anaDiv.innerHTML = "";
@@ -780,12 +863,14 @@ new Chart(document.getElementById("cStatus"), {
       "Agosto",
       "Setembro",
       "Outubro",
+      "Novembro",
     ],
     datasets: [
       {
         label: "Finalizados",
         data: [
           jFin, fFin, mFin, aFin, maFin, junFin, julFin, agoFin, setFin, outFin,
+          novFin,
         ],
         backgroundColor: marC,
         borderRadius: 6,
@@ -793,7 +878,9 @@ new Chart(document.getElementById("cStatus"), {
       },
       {
         label: "Não Finalizados",
-        data: [jNF, fNF, mNF, aNF, maNF, junNF, julNF, agoNF, setNF, outNF],
+        data: [
+          jNF, fNF, mNF, aNF, maNF, junNF, julNF, agoNF, setNF, outNF, novNF,
+        ],
         backgroundColor: "#f4714a",
         borderRadius: 6,
         borderSkipped: false,
@@ -920,6 +1007,13 @@ new Chart(document.getElementById("cCompare"), {
         borderRadius: 5,
         borderSkipped: false,
       },
+      {
+        label: "Novembro",
+        data: top6keys.map((k) => novCM[k] || 0),
+        backgroundColor: novC,
+        borderRadius: 5,
+        borderSkipped: false,
+      },
     ],
   },
   options: {
@@ -984,6 +1078,7 @@ if (topUsersDiv) {
       ...Object.keys(agoCM),
       ...Object.keys(setCM),
       ...Object.keys(outCM),
+      ...Object.keys(novCM),
     ]),
   ];
 
@@ -1000,6 +1095,7 @@ if (topUsersDiv) {
       ago: agoCM[cat] || 0,
       set: setCM[cat] || 0,
       out: outCM[cat] || 0,
+      nov: novCM[cat] || 0,
       tot:
         (jCM[cat] || 0) +
         (fCM[cat] || 0) +
@@ -1010,7 +1106,8 @@ if (topUsersDiv) {
         (julCM[cat] || 0) +
         (agoCM[cat] || 0) +
         (setCM[cat] || 0) +
-        (outCM[cat] || 0),
+        (outCM[cat] || 0) +
+        (novCM[cat] || 0),
     }))
     .sort((a, b) => b.tot - a.tot)
     .slice(0, 15);
@@ -1023,7 +1120,7 @@ if (topUsersDiv) {
       <tr>
         <th>#</th>
         <th>Categoria</th>
-        <th>Jan</th><th>Fev</th><th>Mar</th><th>Abr</th><th>Mai</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Set</th><th>Out</th>
+        <th>Jan</th><th>Fev</th><th>Mar</th><th>Abr</th><th>Mai</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Set</th><th>Out</th><th>Nov</th>
         <th>Total</th>
         <th>Distribuição</th>
       </tr>
@@ -1045,6 +1142,7 @@ if (topUsersDiv) {
           <td>${r.ago > 0 ? `<span class="pill ago">${r.ago}</span>` : "—"}</td>
           <td>${r.set > 0 ? `<span class="pill set">${r.set}</span>` : "—"}</td>
           <td>${r.out > 0 ? `<span class="pill out">${r.out}</span>` : "—"}</td>
+          <td>${r.nov > 0 ? `<span class="pill nov">${r.nov}</span>` : "—"}</td>
           <td style="font-weight:800;color:var(--text)">${r.tot}</td>
           <td>
             <div style="background:var(--card2);border-radius:4px;height:6px;width:120px;overflow:hidden;display:inline-block;vertical-align:middle">
