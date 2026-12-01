@@ -20,6 +20,7 @@
   --ago: #c0392b; /* Cor para Agosto */
   --set: #16a085; /* Cor para Setembro */
   --out: #d4a017; /* Cor para Outubro */
+  --nov: #e84393; /* Cor para Novembro */
 }
 
 * {
@@ -254,6 +255,9 @@ header {
 .mcard.out {
   border-top-color: var(--out);
 }
+.mcard.nov {
+  border-top-color: var(--nov);
+}
 
 .mcard-title {
   font-size: 0.72rem;
@@ -291,6 +295,9 @@ header {
 }
 .mcard.out .mcard-title {
   color: var(--out);
+}
+.mcard.nov .mcard-title {
+  color: var(--nov);
 }
 
 .mstat {
@@ -502,6 +509,10 @@ header {
 .pill.out {
   background: rgba(212, 160, 23, 0.11);
   color: var(--out);
+}
+.pill.nov {
+  background: rgba(232, 67, 147, 0.11);
+  color: var(--nov);
 }
 
 /* ── FOOTER ──────────────────────────────── */
